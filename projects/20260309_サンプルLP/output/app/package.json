@@ -1,0 +1,13 @@
+{
+  "name": "lp",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "cf:dev": "npx wrangler dev",
+    "cf:deploy": "npx wrangler deploy --env=\"\"",
+    "cf:deploy:preview": "npx wrangler deploy --env=\"\"",
+    "cf:deploy:production": "npx wrangler deploy --env production",
+    "cf:migrate:local": "npx wrangler d1 migrations apply DB --local",
+    "cf:migrate:remote": "npx wrangler d1 migrations apply DB --remote"
+  }
+}

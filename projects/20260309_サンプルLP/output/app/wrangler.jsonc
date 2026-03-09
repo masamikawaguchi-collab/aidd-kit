@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-09",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "APP_ENV": "development"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "lp-db",
+      "migrations_dir": "./migrations",
+      "database_id": "df9a12be-4f68-4ffa-b78b-cf050cfdeaf6"
+    }
+  ],
+  "env": {
+    "staging": {
+      "name": "lp-staging",
+      "vars": {
+        "APP_ENV": "staging"
+      }
+    },
+    "production": {
+      "name": "lp",
+      "workers_dev": false,
+      "vars": {
+        "APP_ENV": "production"
+      }
+    }
+  }
+}
